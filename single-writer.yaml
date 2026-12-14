@@ -1,0 +1,30 @@
+# syntax=docker/sandbox-kit:3
+#
+# The "Single-Writer" lab as a content kit. It carries the lab's two folders
+# (labspace/ and project/) and nothing else; everything that runs them comes
+# from the Labspace runtime kit:
+#
+#   sbx run shell --kit ghcr.io/mathieu-benoit/labsbxes/labspace:0.1.16 --kit ./ ...
+schemaVersion: "3"
+kind: mixin
+
+displayName: Single-Writer (content)
+description: >-
+  Two writers racing one shared file lose almost everything, silently. Reproduce
+  the loss for real, then fix it with the single-writer rule. Run by the Labspace
+  runtime kit.
+
+version: "0.0.1"
+
+# Becomes the org.opencontainers.image.source annotation, which links the
+# published GHCR package back to this repository.
+sourceUrl: https://github.com/ajeetraina/labspace-speed-and-security
+
+# The Labspace runtime kit provides `labspace`. Composing this kit without it
+# fails at resolution instead of producing a sandbox with files and nothing to
+# show them.
+requires: ["labspace >= 0.1.0"]
+
+# One lab per sandbox: a second content kit providing the same name is refused
+# by the runtime.
+provides: ["labspace-content@0.0.1"]

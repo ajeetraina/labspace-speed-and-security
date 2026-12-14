@@ -1,0 +1,19 @@
+metadata:
+  id: ajeetraina/single-writer
+  contentVersion: 0.0.1
+
+title: Single-Writer
+description: >
+  Two agents writing the same file at once lose almost everything they wrote,
+  silently. Here you reproduce the loss for real, see why per-kernel locks can't
+  save you across microVMs, then fix it with the single-writer rule.
+
+sections:
+  - title: The Claim
+    contentPath: 00-the-claim.md
+  - title: Watch the Writes Vanish
+    contentPath: 01-watch-the-writes-vanish.md
+  - title: Why Locks Don't Save You
+    contentPath: 02-why-locks-dont-save-you.md
+  - title: The Single-Writer Fix
+    contentPath: 03-the-single-writer-fix.md
