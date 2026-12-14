@@ -1,0 +1,36 @@
+# Declarative environment for the Single-Writer lab.
+#
+#   sbx env run        # build + compose + boot the lab, then open it
+#   sbx env rm -f      # tear it down
+#
+# Replaces the long `sbx run shell --kit ... --kit ... -p ...` command: the
+# agent, the kits and the ports all live here. `sbx env` is experimental, so
+# this file's format may still change.
+schemaVersion: "1"
+
+name: single-writer
+
+# The built-in shell workload; the Labspace runtime kit layers onto it.
+agent: shell
+
+# The lab needs no host files (its content comes from the kits), so mount the
+# repo without cloning it into the sandbox.
+workspace:
+  path: .
+  clone: false
+
+kits:
+  # The Labspace runtime: the interface, VS Code and a private Docker engine.
+  # Pulled prebuilt from GHCR — nothing to build.
+  - ghcr.io/mathieu-benoit/labsbxes/labspace:0.1.16
+  # This repo's content kit (instructions + project). Built from source here;
+  # referenced by the file's own directory so the kit gets a valid name.
+  - ${{ env.fileDir }}
+
+ports:
+  # The interface embeds the IDE at a fixed localhost:8085, so pin it.
+  - sandbox: 8085
+    host: 8085
+  # Pin the interface too, so it always opens at http://localhost:3030.
+  - sandbox: 3030
+    host: 3030
